@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-top: #0b0d1e;
+  --bg-bottom: #05060f;
+  --accent-color: #cdb6f2;
+  --accent-glow: rgba(205, 182, 242, 0.45);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+html,
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-bottom);
+  overflow: hidden;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Reusable atmospheric utilities ─────────────────────────── */
+.fs {
+  font-family: 'Cormorant Garamond', serif;
+}
+.glow-text {
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+}
+.ambient-bg {
+  background: radial-gradient(
+    ellipse at 50% 18%,
+    #1a1f4a 0%,
+    var(--bg-top) 45%,
+    var(--bg-bottom) 100%
+  );
+}
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 24px;
+}
+.glow-card {
+  transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
+}
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 30% 20%, rgba(205, 182, 242, 0.18), transparent 60%);
+  opacity: 0.6;
+  transition: opacity 0.8s ease, transform 1.2s ease;
+  pointer-events: none;
+}
+.glow-card:hover::before {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Control buttons */
+.ctrl-btn {
+  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s ease;
+}
+.ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+.ctrl-btn.active {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.18);
+}
+
+/* Scrollbars */
+.scroll-thin::-webkit-scrollbar {
+  width: 5px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* Sound ring pulse driven by .is-playing */
+.sound-ring {
+  opacity: 0;
+}
+.is-playing .sound-ring {
+  animation: ringPulse 1.6s ease-in-out infinite;
+}
+
+/* Focus visibility (accessibility floor) */
+:focus-visible {
+  outline: 1px solid var(--accent-color);
+  outline-offset: 3px;
+}
