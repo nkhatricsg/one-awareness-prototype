@@ -114,3 +114,37 @@ body {
   outline: 1px solid var(--accent-color);
   outline-offset: 3px;
 }
+
+/* ── Immersive view ────────────────────────────────────────── */
+
+/* Background bloom breathes slowly */
+@keyframes bloomBreath {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Content card fades and rises into view on chakra change */
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Sound-ring pulse (referenced above but defined here for completeness) */
+@keyframes ringPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.22); }
+}
+
+/* Nav arrows — desktop hover uses the live CSS accent variable */
+.immersive-nav-arrow:hover {
+  color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  box-shadow: 0 0 20px var(--accent-glow) !important;
+  opacity: 1 !important;
+}
+
+/* Back-to-mandala button — hover brightens to accent */
+.immersive-back-btn:hover {
+  color: var(--accent-color) !important;
+  opacity: 1 !important;
+}
